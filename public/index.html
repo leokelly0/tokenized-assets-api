@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tokenized Assets Dashboard</title>
+  </head>
+  <body>
+    <h1>Tokenized Assets</h1>
+    <table id="assets-table" border="1">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Token</th>
+          <th>Yield</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      fetch('/api/assets')
+        .then(res => res.json())
+        .then(assets => {
+          const tbody = document.querySelector('#assets-table tbody');
+          assets.forEach(a => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>${a.name}</td>
+              <td>${a.assetType}</td>
+              <td>${a.tokenSymbol}</td>
+              <td>${(a.annualYield * 100).toFixed(2)}%</td>
+              <td>${a.status}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        })
+        .catch(err => console.error(err));
+    </script>
+  </body>
+</html>
